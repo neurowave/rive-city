@@ -9,6 +9,7 @@ Format (little endian), read by pack.as:
 Vertices are already in the layout the GPU pipeline uses, so the loader only
 slices the blob — no per-vertex parsing in script (the city is ~200k vertices).
 """
+import os
 import struct
 import numpy as np
 
@@ -91,6 +92,7 @@ def write(path, meshes, chunk=None):
         for c in chunks:
             out += struct.pack("<II6f", *c)
         nch += len(chunks)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
         f.write(out)
     tot_v = sum(m.n for m in live)

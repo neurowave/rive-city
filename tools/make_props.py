@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Hovercar exterior + cockpit -> assets/props.bin + cabin.as
+"""Hovercar exterior + cockpit -> data/props.bin (raw mesh pack) + cabin.as
+
+The project ships the pack compressed: tools/zpack.py data/props.bin props.bin
 
 Car local space: metres, x = right, y = up, z = back (forward is -z). The car
 origin sits on the hover plane; the body floats from y 0.30 to 1.42.
@@ -194,7 +196,7 @@ for i in range(nu):
         nn = [-(math.sin(th) * X + math.cos(th) * Fo) for th in (th0, th1, th1, th0)]
         M("wglass").add([(*p, *n, *uv) for p, n, uv in zip(pts, nn, uvs)], [0, 1, 2, 0, 2, 3])
 
-write(os.path.join(ROOT, "assets", "props.bin"), list(meshes.values()))
+write(os.path.join(ROOT, "data", "props.bin"), list(meshes.values()))
 
 
 def v3(v):

@@ -3,6 +3,5 @@ build/
 __pycache__/
 *.pyc
 .DS_Store
-# raw mesh packs (regenerate with tools/make_city.py / make_props.py); the repo ships the .rz packs
-assets/city.bin
-assets/props.bin
+# raw mesh packs from tools/make_city.py / make_props.py; the project ships them compressed (tools/zpack.py)
+data/

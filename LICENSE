@@ -22,4 +22,5 @@ SOFTWARE.
 
 Third-party content in this repository is licensed separately:
   - silly.rml ("Silly Scroll" by Lala, Rive Marketplace): CC BY 4.0
-  - fonts/ (Inter, Orbitron, Iosevka): SIL Open Font License 1.1, see fonts/licenses/
+  - Inter.ttf, Orbitron.ttf, Mono.ttf (Inter, Orbitron, Iosevka): SIL Open Font
+    License 1.1, see licenses/

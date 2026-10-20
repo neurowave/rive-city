@@ -1,6 +1,7 @@
 """Pack a blob as RZ01: independent 64 KB raw-deflate chunks, each with its Adler-32, (inflate.as decodes them under a
 per-frame budget). Lossless; the inflated bytes are identical to the input.
-usage: zpack.py in.bin out.rz"""
+The raw packs from make_city.py / make_props.py go to data/; the project ships the packed ones.
+usage: zpack.py data/city.bin city.bin"""
 import struct, sys, zlib
 
 CH = 1 << 16   # small chunks: each decodes in a few ms, so no frame trips the runtime's script watchdog

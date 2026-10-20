@@ -1,149 +1,5 @@
-<!-- "Silly Scroll" by Lala (https://rive.app/@Lala/), from the Rive Marketplace:
-     https://rive.app/marketplace/23391-43763-silly-scroll/  -- licensed CC BY 4.0
-     (https://creativecommons.org/licenses/by/4.0/). Extracted (SillyScroll artboard + dependencies)
-     for use as a playable billboard; artwork unchanged. -->
-<!-- SillyScroll mini-game, extracted from the Marketplace .rev: the SillyScroll artboard, its nested
-     artboards and the root-level scroll physics they use. Do not edit by hand. -->
 <Rive version="1" kind="fragment">
-    <ComponentAsset artboardId="1:38952" name="Mercury Idle" exportFlags="1" id="2:5"/>
-    <ComponentAsset artboardId="1:39954" name="EarthIdle" exportFlags="1" id="2:6"/>
-    <ComponentAsset artboardId="1:41950" name="VenusIdle" exportFlags="1" id="2:7"/>
-    <ComponentAsset artboardId="1:45141" name="MarsIdle" exportFlags="1" id="2:9"/>
-    <ComponentAsset artboardId="1:53870" name="JupiterIdle" exportFlags="1" id="2:12"/>
-    <ComponentAsset artboardId="1:54934" name="SaturnIdle" exportFlags="1" id="2:13"/>
-    <ComponentAsset artboardId="1:56077" name="Uranus 2" exportFlags="1" id="2:14"/>
-    <ComponentAsset artboardId="1:57085" name="Neptune 2" exportFlags="1" id="2:15"/>
-    <ComponentAsset artboardId="1:58743" name="Pluto 2" exportFlags="1" id="2:16"/>
-    <ComponentAsset artboardId="1:59684" name="SillyScroll" exportFlags="1" id="2:17"/>
-    <ComponentAsset artboardId="1:61826" name="LegsOld2" exportFlags="1" id="2:18"/>
-    <ComponentAsset artboardId="1:63895" name="Legs1" exportFlags="1" id="2:19"/>
-    <ComponentAsset artboardId="1:64894" name="Legs2" exportFlags="1" id="2:20"/>
-    <ComponentAsset artboardId="1:65360" name="LegsOld2" exportFlags="1" id="2:21"/>
-    <ComponentAsset artboardId="1:67703" name="Legs3" exportFlags="1" id="2:22"/>
-    <ComponentAsset artboardId="1:67937" name="LegsOld3" exportFlags="1" id="2:23"/>
-    <ComponentAsset artboardId="1:69029" name="LegsOld4" exportFlags="1" id="2:24"/>
-    <ComponentAsset artboardId="1:70081" name="Legs4" exportFlags="1" id="2:25"/>
-    <ComponentAsset artboardId="1:70400" name="LegsOld5" exportFlags="1" id="2:26"/>
-    <ComponentAsset artboardId="1:71544" name="Legs5" exportFlags="1" id="2:27"/>
-    <ComponentAsset artboardId="1:71854" name="Top_1" exportFlags="1" id="2:28"/>
-    <ComponentAsset artboardId="1:75923" name="Top_2" exportFlags="1" id="2:29"/>
-    <ComponentAsset artboardId="1:78424" name="Top_3" exportFlags="1" id="2:30"/>
-    <ComponentAsset artboardId="1:78633" name="Top_4" exportFlags="1" id="2:31"/>
-    <ComponentAsset artboardId="1:79812" name="Top_5" exportFlags="1" id="2:32"/>
-    <ComponentAsset artboardId="1:80088" name="Top_1 2" exportFlags="1" id="2:33"/>
-    <ComponentAsset artboardId="1:80237" name="Top_5 2" exportFlags="1" id="2:34"/>
-    <ComponentAsset artboardId="1:80542" name="Legs6" exportFlags="1" id="2:35"/>
-    <ComponentAsset artboardId="1:80758" name="LegsOld3b" exportFlags="1" id="2:36"/>
-    <ComponentAsset artboardId="1:82278" name="Top_1 3" exportFlags="1" id="2:37"/>
-    <DataEnumSystem id="1:0">
-        <DataEnumValue key="Left align" id="2:0"/>
-        <DataEnumValue key="Right align" id="3:0"/>
-        <DataEnumValue key="Center align" id="4:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="verticalTextAlign" id="5:0">
-        <DataEnumValue key="Top align" id="6:0"/>
-        <DataEnumValue key="Middle align" id="7:0"/>
-        <DataEnumValue key="Bottom align" id="8:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="textBox" id="9:0">
-        <DataEnumValue key="Auto Width" id="10:0"/>
-        <DataEnumValue key="Auto Height" id="11:0"/>
-        <DataEnumValue key="Fixed Size" id="12:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="textOverflow" id="13:0">
-        <DataEnumValue key="Visible" id="14:0"/>
-        <DataEnumValue key="Hidden" id="15:0"/>
-        <DataEnumValue key="Clipped" id="16:0"/>
-        <DataEnumValue key="Ellipsis" id="17:0"/>
-        <DataEnumValue key="Fit" id="18:0"/>
-        <DataEnumValue key="Fit Font Size" id="66:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="wordWrap" id="19:0">
-        <DataEnumValue key="Wrap" id="20:0"/>
-        <DataEnumValue key="No Wrap" id="21:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="layoutFlexDirection" id="22:0">
-        <DataEnumValue key="Column" id="23:0"/>
-        <DataEnumValue key="Column Reverse" id="24:0"/>
-        <DataEnumValue key="Row" id="25:0"/>
-        <DataEnumValue key="Row Reverse" id="26:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="layoutWrap" id="27:0">
-        <DataEnumValue key="No Wrap" id="28:0"/>
-        <DataEnumValue key="Wrap" id="29:0"/>
-        <DataEnumValue key="Wrap Reverse" id="30:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="layoutDirection" id="31:0">
-        <DataEnumValue key="Inherit" id="32:0"/>
-        <DataEnumValue key="Left to Right" id="33:0"/>
-        <DataEnumValue key="Right to Left" id="34:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="layoutAlignment" id="35:0">
-        <DataEnumValue key="Top Left" id="36:0"/>
-        <DataEnumValue key="Top Center" id="37:0"/>
-        <DataEnumValue key="Top Right" id="38:0"/>
-        <DataEnumValue key="Center Left" id="39:0"/>
-        <DataEnumValue key="Center" id="40:0"/>
-        <DataEnumValue key="Center Right" id="41:0"/>
-        <DataEnumValue key="Bottom Left" id="42:0"/>
-        <DataEnumValue key="Bottom Center" id="43:0"/>
-        <DataEnumValue key="Bottom Right" id="44:0"/>
-        <DataEnumValue key="Space Between Start" id="45:0"/>
-        <DataEnumValue key="Space Between Center" id="46:0"/>
-        <DataEnumValue key="Space Between End" id="47:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="layoutDisplay" id="48:0">
-        <DataEnumValue key="Show" id="49:0"/>
-        <DataEnumValue key="Hide" id="50:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="layoutPosition" id="51:0">
-        <DataEnumValue key="Relative" id="52:0"/>
-        <DataEnumValue key="Absolute" id="53:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="layoutScaleType" id="54:0">
-        <DataEnumValue key="Fixed" id="55:0"/>
-        <DataEnumValue key="Fill" id="56:0"/>
-        <DataEnumValue key="Hug" id="57:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="layoutPositionUnits" id="58:0">
-        <DataEnumValue key="Unset" id="59:0"/>
-        <DataEnumValue key="Pixels" id="60:0"/>
-        <DataEnumValue key="Percentage" id="61:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="scrollDirection" id="62:0">
-        <DataEnumValue key="Horizontal" id="63:0"/>
-        <DataEnumValue key="Vertical" id="64:0"/>
-        <DataEnumValue key="All" id="65:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="textTrimTop" id="67:0">
-        <DataEnumValue key="None" id="68:0"/>
-        <DataEnumValue key="Cap" id="69:0"/>
-        <DataEnumValue key="Ex" id="70:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="textTrimBottom" id="71:0">
-        <DataEnumValue key="None" id="72:0"/>
-        <DataEnumValue key="Alphabetic" id="73:0"/>
-        <DataEnumValue key="Text" id="74:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="semanticCheckState" id="75:0">
-        <DataEnumValue key="Unchecked" id="76:0"/>
-        <DataEnumValue key="Checked" id="77:0"/>
-        <DataEnumValue key="Mixed" id="78:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="17" id="79:0">
-        <DataEnumValue key="Break Word" id="80:0"/>
-        <DataEnumValue key="Normal" id="81:0"/>
-        <DataEnumValue key="Break All" id="82:0"/>
-    </DataEnumSystem>
-    <DataEnumSystem enumType="18" id="83:0">
-        <DataEnumValue key="Inside" id="84:0"/>
-        <DataEnumValue key="Center" id="85:0"/>
-        <DataEnumValue key="Outside" id="86:0"/>
-    </DataEnumSystem>
-    <ElasticScrollPhysics constraintId="1:81889" name="Component" id="1:81981"/>
-    <ElasticScrollPhysics constraintId="1:75921" name="Component" id="1:86056"/>
-    <ElasticScrollPhysics constraintId="1:82785" name="Component" id="1:86057"/>
-    <Artboard defaultStateMachineId="1:39737" expandedComponents="1:38957-1:38958-1:38959-1:38964-1:39044-1:91098-1:91108-1:91149-1:91127-1:91141" expandedFolders="1:39736" selectedAnimations="1:39376" isComponent="true" clip="true" width="200" height="200" styleId="1:39216" x="2607" y="-1544" name="Mercury Idle" exportName="true" id="1:38952">
+    <Artboard defaultStateMachineId="1:39737" expandedComponents="1:38957-1:38958-1:38959-1:38964-1:39044-1:91098-1:91108-1:91149-1:91127-1:91141" expandedFolders="1:39736" selectedAnimations="1:39376" isComponent="true" clip="true" width="200" height="200" styleId="1:39216" x="2607" y="7456" name="Mercury Idle" exportName="true" id="1:38952">
         <LayoutComponentStyle name="Layout Style" id="1:39216"/>
         <Shape x="100.2436" y="99.384682" name="Ellipse" hidden="true" id="1:38953">
             <Ellipse width="155.61989" height="155.61989" pathFlags="1" name="Path" hidden="true" id="1:38954"/>
@@ -1654,7 +1510,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:41838" isComponent="true" clip="true" width="200" height="200" styleId="1:41565" x="3354" y="-1561" name="EarthIdle" exportName="true" id="1:39954">
+    <Artboard defaultStateMachineId="1:41838" isComponent="true" clip="true" width="200" height="200" styleId="1:41565" x="3354" y="7439" name="EarthIdle" exportName="true" id="1:39954">
         <Node x="101.29028" y="126.34512" scaleX="2.7673261" scaleY="2.7673261" name="Root" exportName="true" id="1:39955">
             <Node x="-0.20306396" y="-6.9263306" scaleX="0.64070082" scaleY="0.64070082" name="Earth" exportName="true" id="1:39956">
                 <Node x="-6.3071289" y="1.5665131" name="EarthGroup" exportName="true" id="1:39957">
@@ -4159,7 +4015,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:42739" selectedAnimations="1:42739" isComponent="true" clip="true" width="200" height="200" styleId="1:41951" x="2987" y="-1561" name="VenusIdle" exportName="true" id="1:41950">
+    <Artboard defaultStateMachineId="1:42739" selectedAnimations="1:42739" isComponent="true" clip="true" width="200" height="200" styleId="1:41951" x="2987" y="7439" name="VenusIdle" exportName="true" id="1:41950">
         <LayoutComponentStyle name="Layout Style" id="1:41951"/>
         <Node x="91.888359" y="70.48555" scaleX="2.2910874" scaleY="2.2910874" name="Root" exportName="true" id="1:41952">
             <Node x="4.5614624" y="14.041748" name="Venus" exportName="true" id="1:41953">
@@ -5384,7 +5240,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:45905" expandedComponents="1:45146-1:45145-1:45144-1:45143-1:45257-1:45157-1:45158" selectedAnimations="1:45905" isComponent="true" clip="true" width="200" height="200" styleId="1:45142" x="3720" y="-1561" name="MarsIdle" exportName="true" id="1:45141">
+    <Artboard defaultStateMachineId="1:45905" expandedComponents="1:45146-1:45145-1:45144-1:45143-1:45257-1:45157-1:45158" selectedAnimations="1:45905" isComponent="true" clip="true" width="200" height="200" styleId="1:45142" x="3720" y="7439" name="MarsIdle" exportName="true" id="1:45141">
         <LayoutComponentStyle name="Layout Style" id="1:45142"/>
         <Node x="99.199799" y="90.599854" scaleX="2.0848804" scaleY="2.0848804" name="Root" exportName="true" id="1:45143">
             <Node x="-5.5919189" y="7.7463379" name="Planets" exportName="true" id="1:45144">
@@ -6120,7 +5976,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:54663" expandedComponents="1:53872-1:53873-1:53874-1:53879-1:54002-1:54097-1:54098" selectedAnimations="1:54663" isComponent="true" clip="true" width="200" height="200" styleId="1:53871" x="4133" y="-1561" name="JupiterIdle" exportName="true" id="1:53870">
+    <Artboard defaultStateMachineId="1:54663" expandedComponents="1:53872-1:53873-1:53874-1:53879-1:54002-1:54097-1:54098" selectedAnimations="1:54663" isComponent="true" clip="true" width="200" height="200" styleId="1:53871" x="4133" y="7439" name="JupiterIdle" exportName="true" id="1:53870">
         <LayoutComponentStyle name="Layout Style" id="1:53871"/>
         <Node x="106.07799" y="105.99023" scaleX="1.3152415" scaleY="1.3152415" name="Group" id="1:53872">
             <Node x="-4.2285767" y="-7.8355713" scaleX="1.25" scaleY="1.25" name="Jupiter" exportName="true" id="1:53873">
@@ -7605,7 +7461,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:55378" isComponent="true" clip="true" width="200" height="200" styleId="1:55106" x="4524" y="-1561" name="SaturnIdle" exportName="true" id="1:54934">
+    <Artboard defaultStateMachineId="1:55378" isComponent="true" clip="true" width="200" height="200" styleId="1:55106" x="4524" y="7439" name="SaturnIdle" exportName="true" id="1:54934">
         <Node x="101.06445" y="101.02875" scaleX="1.3441901" scaleY="1.3441901" name="Root" exportName="true" id="1:54935">
             <Node x="-1.1546021" y="-0.21533203" scaleX="1.25" scaleY="1.25" name="Saturn" exportName="true" id="1:54936">
                 <Node x="1.2905676" y="55.703426" name="SatuGroup" exportName="true" id="1:54937">
@@ -8420,7 +8276,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:56877" isComponent="true" clip="true" width="200" height="200" styleId="1:56078" x="4924" y="-1561" name="Uranus 2" exportName="true" id="1:56077">
+    <Artboard defaultStateMachineId="1:56877" isComponent="true" clip="true" width="200" height="200" styleId="1:56078" x="4924" y="7439" name="Uranus 2" exportName="true" id="1:56077">
         <LayoutComponentStyle name="Layout Style" id="1:56078"/>
         <Node x="101.00007" y="130.00009" rotation="1.5707964" scaleX="1.3843468" scaleY="1.3843468" name="Root" exportName="true" id="1:56079">
             <Node x="-0.0023193359" y="-2.3122559" scaleX="1.25" scaleY="1.25" name="Uranus" exportName="true" id="1:56080">
@@ -9857,7 +9713,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:58628" expandedComponents="1:57087-1:57088-1:57089-1:57094-1:57113-1:57095" expandedFolders="1:58627" selectedAnimations="1:57249" isComponent="true" clip="true" width="200" height="200" styleId="1:57086" x="5326" y="-1561" name="Neptune 2" exportName="true" id="1:57085">
+    <Artboard defaultStateMachineId="1:58628" expandedComponents="1:57087-1:57088-1:57089-1:57094-1:57113-1:57095" expandedFolders="1:58627" selectedAnimations="1:57249" isComponent="true" clip="true" width="200" height="200" styleId="1:57086" x="5326" y="7439" name="Neptune 2" exportName="true" id="1:57085">
         <LayoutComponentStyle name="Layout Style" id="1:57086"/>
         <Node x="110" y="99.5" scaleX="1.509437" scaleY="1.509437" name="Root" exportName="true" id="1:57087">
             <Node x="-7.8143311" y="-2.4516602" scaleX="1.25" scaleY="1.25" name="Neptune" exportName="true" id="1:57088">
@@ -12104,7 +11960,7 @@
         </LinearAnimation>
         <LinearAnimation loopValue="loop" playhead="57" viewEnd="60" name="LoopIce" folderId="1:58627" id="1:57235"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:59401" expandedComponents="1:58744-1:58745-1:58746-1:58751" expandedFolders="1:59400" selectedAnimations="1:59277" isComponent="true" clip="true" width="200" height="200" styleId="1:58903" x="5715" y="-1561" name="Pluto 2" exportName="true" id="1:58743">
+    <Artboard defaultStateMachineId="1:59401" expandedComponents="1:58744-1:58745-1:58746-1:58751" expandedFolders="1:59400" selectedAnimations="1:59277" isComponent="true" clip="true" width="200" height="200" styleId="1:58903" x="5715" y="7439" name="Pluto 2" exportName="true" id="1:58743">
         <Node x="46.5" y="97" scaleX="1.4671081" scaleY="1.4671081" name="Root" exportName="true" id="1:58744">
             <Node x="-7.1365204" y="-5.6651764" scaleX="1.5566878" scaleY="1.5566878" name="Pluto" exportName="true" id="1:58745">
                 <Node x="-0.00012207031" y="1.7889709" name="PlutoGroup" exportName="true" id="1:58746">
@@ -13505,7 +13361,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:59819" selectedAnimations="1:59819" isComponent="true" openAnimations="1:59819" width="1491" height="1500" styleId="1:59685" x="1829" y="-4386" name="SillyScroll" id="1:59684">
+    <Artboard defaultStateMachineId="1:59819" selectedAnimations="1:59819" isComponent="true" openAnimations="1:59819" width="1491" height="1500" styleId="1:59685" x="1829" y="4614" name="SillyScroll" id="1:59684">
         <LayoutComponentStyle layoutAlignmentType="center" flexDirectionValue="column" intrinsicallySizedValue="true" layoutHeightScaleType="hug" heightUnitsValue="auto" name="Layout Style" id="1:59685"/>
         <LayoutComponent clip="true" width="1725" height="1028" styleId="1:75919" name="Top" id="1:75744">
             <LayoutComponent width="4500" height="500" styleId="1:75831" name="Top" complexDependency="true" id="1:75745">
@@ -13746,7 +13602,7 @@
         </StateMachine>
         <LinearAnimation name="Timeline 1" id="1:91150"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:63441" animationsScrollOffset="7" expandedComponents="1:61830-1:61829-1:62207-1:62264-1:62234" selectedAnimations="1:63452" isComponent="true" clip="true" width="500" height="359" styleId="1:62368" x="4255" y="508" name="LegsOld2" id="1:61826">
+    <Artboard defaultStateMachineId="1:63441" animationsScrollOffset="7" expandedComponents="1:61830-1:61829-1:62207-1:62264-1:62234" selectedAnimations="1:63452" isComponent="true" clip="true" width="500" height="359" styleId="1:62368" x="4255" y="9508" name="LegsOld2" id="1:61826">
         <LayoutComponentStyle name="Layout Style" id="1:62368"/>
         <Node x="300.5" y="-194.5" scaleX="4.5913243" scaleY="4.5913243" name="Root" id="1:61829">
             <Node x="0.70795774" y="-16.814585" name="Group" id="1:61830">
@@ -15921,7 +15777,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:64673" selectedAnimations="1:64673" isComponent="true" clip="true" width="200" height="200" styleId="1:64161" x="3554" y="361" name="Legs1" exportName="true" id="1:63895">
+    <Artboard defaultStateMachineId="1:64673" selectedAnimations="1:64673" isComponent="true" clip="true" width="200" height="200" styleId="1:64161" x="3554" y="9361" name="Legs1" exportName="true" id="1:63895">
         <LayoutComponentStyle name="Layout Style" id="1:64161"/>
         <NestedArtboard artboardId="1:61826" x="-2" y="0.5" scaleX="0.42605472" scaleY="0.42605472" name="Legs2b" id="1:64887">
             <NestedStateMachine animationId="1:63441" name="State Machine 1" id="1:64890">
@@ -15957,7 +15813,7 @@
         <LinearAnimation duration="180" loopValue="loop" name="MercuryIdle" folderId="1:64672" id="1:64317"/>
         <LinearAnimation duration="180" workStart="0" workEnd="48" enableWorkArea="true" name="MercuryOut" folderId="1:64672" id="1:64162"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:64908" isComponent="true" clip="true" width="200" height="200" styleId="1:64900" x="3554" y="631" name="Legs2" exportName="true" id="1:64894">
+    <Artboard defaultStateMachineId="1:64908" isComponent="true" clip="true" width="200" height="200" styleId="1:64900" x="3554" y="9631" name="Legs2" exportName="true" id="1:64894">
         <NestedArtboard artboardId="1:65360" x="10" y="20.5" scaleX="0.39199999" scaleY="0.39199999" name="LegsOld2 2" id="1:64895">
             <NestedStateMachine animationId="1:66973" name="State Machine 1" id="1:67699">
                 <NestedBool inputId="1:66984" name="Component" id="1:67700"/>
@@ -15993,7 +15849,7 @@
         <LinearAnimation duration="180" loopValue="loop" name="MercuryIdle" folderId="1:64907" id="1:64902"/>
         <LinearAnimation duration="180" workStart="0" workEnd="48" enableWorkArea="true" name="MercuryOut" folderId="1:64907" id="1:64901"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:66973" expandedComponents="1:65739-1:65362-1:65361-1:65796-1:65766-1:65708" selectedAnimations="1:66972" isComponent="true" width="500" height="359" styleId="1:65900" x="4255" y="1171" name="LegsOld2" id="1:65360">
+    <Artboard defaultStateMachineId="1:66973" expandedComponents="1:65739-1:65362-1:65361-1:65796-1:65766-1:65708" selectedAnimations="1:66972" isComponent="true" width="500" height="359" styleId="1:65900" x="4255" y="10171" name="LegsOld2" id="1:65360">
         <Node x="288.5" y="-173.5" scaleX="4.5913243" scaleY="4.5913243" name="Root" id="1:65361">
             <Node x="0.70795774" y="-16.814585" name="Group" id="1:65362">
                 <Node x="-5" y="51.5" styleValue="target" name="Pos" id="1:65363"/>
@@ -17467,7 +17323,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:67717" selectedAnimations="1:67717" isComponent="true" clip="true" width="200" height="200" styleId="1:67709" x="3554" y="964" name="Legs3" exportName="true" id="1:67703">
+    <Artboard defaultStateMachineId="1:67717" selectedAnimations="1:67717" isComponent="true" clip="true" width="200" height="200" styleId="1:67709" x="3554" y="9964" name="Legs3" exportName="true" id="1:67703">
         <NestedArtboard artboardId="1:67937" x="2" y="20.5" scaleX="0.39199999" scaleY="0.39199999" name="LegsOld2 2" id="1:67704">
             <NestedStateMachine animationId="1:68799" name="State Machine 1" id="1:69025">
                 <NestedBool inputId="1:68808" name="Component" id="1:69026"/>
@@ -17503,7 +17359,7 @@
         <LinearAnimation duration="180" loopValue="loop" name="MercuryIdle" folderId="1:67716" id="1:67711"/>
         <LinearAnimation duration="180" workStart="0" workEnd="48" enableWorkArea="true" name="MercuryOut" folderId="1:67716" id="1:67710"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:68799" expandedComponents="1:67939-1:67938-1:68316-1:68373-1:68343-1:68285-1:68439" selectedAnimations="1:68809" isComponent="true" width="500" height="359" styleId="1:68477" x="4255" y="2005" name="LegsOld3" id="1:67937">
+    <Artboard defaultStateMachineId="1:68799" expandedComponents="1:67939-1:67938-1:68316-1:68373-1:68343-1:68285-1:68439" selectedAnimations="1:68809" isComponent="true" width="500" height="359" styleId="1:68477" x="4255" y="11005" name="LegsOld3" id="1:67937">
         <Node x="288.5" y="-173.5" scaleX="4.5913243" scaleY="4.5913243" name="Root" id="1:67938">
             <Node x="0.70795774" y="-16.814585" name="Group" id="1:67939">
                 <Node x="-5" y="51.5" styleValue="target" name="Pos" id="1:67940"/>
@@ -19263,7 +19119,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:69826" expandedComponents="1:69031-1:69030-1:69433-1:69377" selectedAnimations="1:69840" isComponent="true" width="500" height="359" styleId="1:69552" x="4255" y="2973" name="LegsOld4" id="1:69029">
+    <Artboard defaultStateMachineId="1:69826" expandedComponents="1:69031-1:69030-1:69433-1:69377" selectedAnimations="1:69840" isComponent="true" width="500" height="359" styleId="1:69552" x="4255" y="11973" name="LegsOld4" id="1:69029">
         <Node x="312.5" y="-173.5" scaleX="4.5913243" scaleY="4.5913243" name="Root" id="1:69030">
             <Node x="0.70795774" y="-16.814585" name="Group" id="1:69031">
                 <Node x="-5" y="19.5" styleValue="target" name="Pos" id="1:69032"/>
@@ -20804,7 +20660,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:70095" selectedAnimations="1:70113" isComponent="true" clip="true" width="200" height="200" styleId="1:70087" x="3554" y="1450" name="Legs4" exportName="true" id="1:70081">
+    <Artboard defaultStateMachineId="1:70095" selectedAnimations="1:70113" isComponent="true" clip="true" width="200" height="200" styleId="1:70087" x="3554" y="10450" name="Legs4" exportName="true" id="1:70081">
         <NestedArtboard artboardId="1:69029" y="20.5" scaleX="0.39199999" scaleY="0.39199999" name="LegsOld3 2" id="1:70082">
             <NestedStateMachine animationId="1:69826" name="State Machine 1" id="1:70293">
                 <NestedBool inputId="1:69827" name="Component" id="1:70294"/>
@@ -20840,7 +20696,7 @@
         <LinearAnimation duration="180" loopValue="loop" name="MercuryIdle" folderId="1:70094" id="1:70089"/>
         <LinearAnimation duration="180" workStart="0" workEnd="48" enableWorkArea="true" name="MercuryOut" folderId="1:70094" id="1:70088"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:71195" expandedComponents="1:70804-1:70748-1:70402-1:70401" selectedAnimations="1:71195" isComponent="true" width="500" height="359" styleId="1:70923" x="4233" y="4010" name="LegsOld5" id="1:70400">
+    <Artboard defaultStateMachineId="1:71195" expandedComponents="1:70804-1:70748-1:70402-1:70401" selectedAnimations="1:71195" isComponent="true" width="500" height="359" styleId="1:70923" x="4233" y="13010" name="LegsOld5" id="1:70400">
         <Node x="312.5" y="-173.5" scaleX="4.5913243" scaleY="4.5913243" name="Root" id="1:70401">
             <Node x="0.70795774" y="-16.814585" name="Group" id="1:70402">
                 <Node x="-5" y="19.5" styleValue="target" name="Pos" id="1:70403"/>
@@ -22388,7 +22244,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:71558" isComponent="true" clip="true" width="200" height="200" styleId="1:71550" x="3554" y="1868" name="Legs5" exportName="true" id="1:71544">
+    <Artboard defaultStateMachineId="1:71558" isComponent="true" clip="true" width="200" height="200" styleId="1:71550" x="3554" y="10868" name="Legs5" exportName="true" id="1:71544">
         <NestedArtboard artboardId="1:70400" y="20.5" scaleX="0.39199999" scaleY="0.39199999" name="LegsOld5" id="1:71545">
             <NestedStateMachine animationId="1:71195" name="State Machine 1" id="1:71756">
                 <NestedBool inputId="1:71204" name="Component" id="1:71757"/>
@@ -22424,7 +22280,7 @@
         <LinearAnimation duration="180" loopValue="loop" name="MercuryIdle" folderId="1:71557" id="1:71552"/>
         <LinearAnimation duration="180" workStart="0" workEnd="48" enableWorkArea="true" name="MercuryOut" folderId="1:71557" id="1:71551"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:71859" expandedComponents="1:78339-1:78276" selectedAnimations="1:71858" isComponent="true" clip="true" width="200" height="200" styleId="1:71857" x="2787" name="Top_1" id="1:71854">
+    <Artboard defaultStateMachineId="1:71859" expandedComponents="1:78339-1:78276" selectedAnimations="1:71858" isComponent="true" clip="true" width="200" height="200" styleId="1:71857" x="2787" y="9000" name="Top_1" id="1:71854">
         <Node x="100" y="112.63727" name="Group" id="1:78339">
             <Node y="87.5" name="Group" id="1:78276">
                 <Shape scaleX="1.9912069" scaleY="1.9912069" name="bttm" id="1:78245">
@@ -22647,7 +22503,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:76763" expandedComponents="1:77539" selectedAnimations="1:77847" isComponent="true" clip="true" width="200" height="200" styleId="1:75924" x="2787" y="401" name="Top_2" id="1:75923">
+    <Artboard defaultStateMachineId="1:76763" expandedComponents="1:77539" selectedAnimations="1:77847" isComponent="true" clip="true" width="200" height="200" styleId="1:75924" x="2787" y="9401" name="Top_2" id="1:75923">
         <Node x="100.00011" y="97.50618" scaleX="1.1313463" scaleY="1.1313463" name="root" id="1:77539">
             <Node y="57.5" name="Group" id="1:77538">
                 <Shape x="-0.00012207031" y="-108.00001" scaleX="1.5088584" scaleY="1.5088584" name="Custom Shape" id="1:77495">
@@ -22984,7 +22840,7 @@
         </StateMachine>
         <LinearAnimation duration="300" loopValue="loop" workStart="20" workEnd="81" enableWorkArea="true" name="Timeline 1" id="1:75950"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:78537" selectedAnimations="1:78537" isComponent="true" clip="true" width="200" height="200" styleId="1:78496" x="2787" y="749" name="Top_3" id="1:78424">
+    <Artboard defaultStateMachineId="1:78537" selectedAnimations="1:78537" isComponent="true" clip="true" width="200" height="200" styleId="1:78496" x="2787" y="9749" name="Top_3" id="1:78424">
         <Node x="100" y="112.63727" name="Group" id="1:78425">
             <Node y="87.5" scaleX="1.1554352" scaleY="1.1554352" name="Group" id="1:78426">
                 <Shape name="bttm" id="1:78427">
@@ -23213,7 +23069,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:78748" expandedComponents="1:78849-1:78827-1:78848" selectedAnimations="1:78708" isComponent="true" clip="true" width="200" height="200" styleId="1:78707" x="2787" y="1171" name="Top_4" id="1:78633">
+    <Artboard defaultStateMachineId="1:78748" expandedComponents="1:78849-1:78827-1:78848" selectedAnimations="1:78708" isComponent="true" clip="true" width="200" height="200" styleId="1:78707" x="2787" y="10171" name="Top_4" id="1:78633">
         <LayoutComponentStyle name="Layout Style" id="1:78707"/>
         <Node x="101.44691" y="133.19447" name="root" id="1:78849">
             <Node x="-16.5" y="50.5" name="Group" id="1:78848">
@@ -24478,7 +24334,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:79927" expandedComponents="1:79814-1:79813" selectedAnimations="1:79887" isComponent="true" clip="true" width="200" height="200" styleId="1:79886" x="2787" y="1512" name="Top_5" id="1:79812">
+    <Artboard defaultStateMachineId="1:79927" expandedComponents="1:79814-1:79813" selectedAnimations="1:79887" isComponent="true" clip="true" width="200" height="200" styleId="1:79886" x="2787" y="10512" name="Top_5" id="1:79812">
         <Node x="100" y="112.63727" name="Group" id="1:79813">
             <Node y="87.5" scaleX="1.1554352" scaleY="1.1554352" name="Group" id="1:79814">
                 <Shape scaleX="1.6643318" scaleY="1.6643318" name="bttm" id="1:79815">
@@ -24707,7 +24563,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:80201" selectedAnimations="1:80201" isComponent="true" clip="true" width="200" height="200" styleId="1:80160" x="2787" y="-249" name="Top_1 2" id="1:80088">
+    <Artboard defaultStateMachineId="1:80201" selectedAnimations="1:80201" isComponent="true" clip="true" width="200" height="200" styleId="1:80160" x="2787" y="8751" name="Top_1 2" id="1:80088">
         <Node x="100" y="112.63727" name="Group" id="1:80089">
             <Node y="87.5" name="Group" id="1:80090">
                 <Shape name="bttm" id="1:80091">
@@ -24930,7 +24786,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:80352" isComponent="true" clip="true" width="200" height="200" styleId="1:80311" x="2787" y="2068" name="Top_5 2" id="1:80237">
+    <Artboard defaultStateMachineId="1:80352" isComponent="true" clip="true" width="200" height="200" styleId="1:80311" x="2787" y="11068" name="Top_5 2" id="1:80237">
         <Node x="100" y="112.63727" name="Group" id="1:80238">
             <Node y="87.5" scaleX="1.1554352" scaleY="1.1554352" name="Group" id="1:80239">
                 <Shape scaleX="1.6643318" scaleY="1.6643318" name="bttm" id="1:80240">
@@ -25159,7 +25015,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:80556" selectedAnimations="1:80556" isComponent="true" clip="true" width="200" height="200" styleId="1:80543" x="3554" y="2268" name="Legs6" exportName="true" id="1:80542">
+    <Artboard defaultStateMachineId="1:80556" selectedAnimations="1:80556" isComponent="true" clip="true" width="200" height="200" styleId="1:80543" x="3554" y="11268" name="Legs6" exportName="true" id="1:80542">
         <LayoutComponentStyle name="Layout Style" id="1:80543"/>
         <NestedArtboard artboardId="1:80758" x="6" y="20.5" scaleX="0.39199999" scaleY="0.39199999" name="LegsOld3 2" id="1:80544">
             <NestedStateMachine animationId="1:81555" name="State Machine 1" id="1:81787">
@@ -25195,7 +25051,7 @@
         <LinearAnimation duration="180" loopValue="loop" name="MercuryIdle" folderId="1:80555" id="1:80550"/>
         <LinearAnimation duration="180" workStart="0" workEnd="48" enableWorkArea="true" name="MercuryOut" folderId="1:80555" id="1:80549"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:81555" expandedComponents="1:81044-1:81028-1:80993-1:80927-1:80762-1:80760-1:80759-1:81106-1:81162-1:81133-1:81212-1:81243" selectedAnimations="1:81555" isComponent="true" width="500" height="359" styleId="1:81281" x="5172" y="1968" name="LegsOld3b" id="1:80758">
+    <Artboard defaultStateMachineId="1:81555" expandedComponents="1:81044-1:81028-1:80993-1:80927-1:80762-1:80760-1:80759-1:81106-1:81162-1:81133-1:81212-1:81243" selectedAnimations="1:81555" isComponent="true" width="500" height="359" styleId="1:81281" x="5172" y="10968" name="LegsOld3b" id="1:80758">
         <Node x="305.5" y="-193.5" scaleX="4.5913243" scaleY="4.5913243" name="Root" id="1:80759">
             <Node x="0.70795774" y="-16.814585" name="Group" id="1:80760">
                 <Node x="-5" y="51.5" styleValue="target" name="Pos" id="1:80761"/>
@@ -26593,7 +26449,7 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="1:82391" expandedComponents="1:82280-1:82281-1:82422-1:82423-1:82424-1:82289-1:82439" selectedAnimations="1:82353" isComponent="true" clip="true" width="200" height="200" styleId="1:82279" x="2787" y="-542" name="Top_1 3" id="1:82278">
+    <Artboard defaultStateMachineId="1:82391" expandedComponents="1:82280-1:82281-1:82422-1:82423-1:82424-1:82289-1:82439" selectedAnimations="1:82353" isComponent="true" clip="true" width="200" height="200" styleId="1:82279" x="2787" y="8458" name="Top_1 3" id="1:82278">
         <LayoutComponentStyle name="Layout Style" id="1:82279"/>
         <Node x="100" y="112.63727" name="Group" id="1:82280">
             <Node y="87.5" name="Group" id="1:82281">
@@ -26916,4 +26772,142 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
+    <ComponentAsset artboardId="1:38952" name="Mercury Idle" exportFlags="1" id="2:5"/>
+    <ComponentAsset artboardId="1:39954" name="EarthIdle" exportFlags="1" id="2:6"/>
+    <ComponentAsset artboardId="1:41950" name="VenusIdle" exportFlags="1" id="2:7"/>
+    <ComponentAsset artboardId="1:45141" name="MarsIdle" exportFlags="1" id="2:9"/>
+    <ComponentAsset artboardId="1:53870" name="JupiterIdle" exportFlags="1" id="2:12"/>
+    <ComponentAsset artboardId="1:54934" name="SaturnIdle" exportFlags="1" id="2:13"/>
+    <ComponentAsset artboardId="1:56077" name="Uranus 2" exportFlags="1" id="2:14"/>
+    <ComponentAsset artboardId="1:57085" name="Neptune 2" exportFlags="1" id="2:15"/>
+    <ComponentAsset artboardId="1:58743" name="Pluto 2" exportFlags="1" id="2:16"/>
+    <ComponentAsset artboardId="1:59684" name="SillyScroll" exportFlags="1" id="2:17"/>
+    <ComponentAsset artboardId="1:61826" name="LegsOld2" exportFlags="1" id="2:18"/>
+    <ComponentAsset artboardId="1:63895" name="Legs1" exportFlags="1" id="2:19"/>
+    <ComponentAsset artboardId="1:64894" name="Legs2" exportFlags="1" id="2:20"/>
+    <ComponentAsset artboardId="1:65360" name="LegsOld2" exportFlags="1" id="2:21"/>
+    <ComponentAsset artboardId="1:67703" name="Legs3" exportFlags="1" id="2:22"/>
+    <ComponentAsset artboardId="1:67937" name="LegsOld3" exportFlags="1" id="2:23"/>
+    <ComponentAsset artboardId="1:69029" name="LegsOld4" exportFlags="1" id="2:24"/>
+    <ComponentAsset artboardId="1:70081" name="Legs4" exportFlags="1" id="2:25"/>
+    <ComponentAsset artboardId="1:70400" name="LegsOld5" exportFlags="1" id="2:26"/>
+    <ComponentAsset artboardId="1:71544" name="Legs5" exportFlags="1" id="2:27"/>
+    <ComponentAsset artboardId="1:71854" name="Top_1" exportFlags="1" id="2:28"/>
+    <ComponentAsset artboardId="1:75923" name="Top_2" exportFlags="1" id="2:29"/>
+    <ComponentAsset artboardId="1:78424" name="Top_3" exportFlags="1" id="2:30"/>
+    <ComponentAsset artboardId="1:78633" name="Top_4" exportFlags="1" id="2:31"/>
+    <ComponentAsset artboardId="1:79812" name="Top_5" exportFlags="1" id="2:32"/>
+    <ComponentAsset artboardId="1:80088" name="Top_1 2" exportFlags="1" id="2:33"/>
+    <ComponentAsset artboardId="1:80237" name="Top_5 2" exportFlags="1" id="2:34"/>
+    <ComponentAsset artboardId="1:80542" name="Legs6" exportFlags="1" id="2:35"/>
+    <ComponentAsset artboardId="1:80758" name="LegsOld3b" exportFlags="1" id="2:36"/>
+    <ComponentAsset artboardId="1:82278" name="Top_1 3" exportFlags="1" id="2:37"/>
+    <DataEnumSystem id="1:0">
+        <DataEnumValue key="Left align" id="2:0"/>
+        <DataEnumValue key="Right align" id="3:0"/>
+        <DataEnumValue key="Center align" id="4:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="verticalTextAlign" id="5:0">
+        <DataEnumValue key="Top align" id="6:0"/>
+        <DataEnumValue key="Middle align" id="7:0"/>
+        <DataEnumValue key="Bottom align" id="8:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="textBox" id="9:0">
+        <DataEnumValue key="Auto Width" id="10:0"/>
+        <DataEnumValue key="Auto Height" id="11:0"/>
+        <DataEnumValue key="Fixed Size" id="12:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="textOverflow" id="13:0">
+        <DataEnumValue key="Visible" id="14:0"/>
+        <DataEnumValue key="Hidden" id="15:0"/>
+        <DataEnumValue key="Clipped" id="16:0"/>
+        <DataEnumValue key="Ellipsis" id="17:0"/>
+        <DataEnumValue key="Fit" id="18:0"/>
+        <DataEnumValue key="Fit Font Size" id="66:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="wordWrap" id="19:0">
+        <DataEnumValue key="Wrap" id="20:0"/>
+        <DataEnumValue key="No Wrap" id="21:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="layoutFlexDirection" id="22:0">
+        <DataEnumValue key="Column" id="23:0"/>
+        <DataEnumValue key="Column Reverse" id="24:0"/>
+        <DataEnumValue key="Row" id="25:0"/>
+        <DataEnumValue key="Row Reverse" id="26:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="layoutWrap" id="27:0">
+        <DataEnumValue key="No Wrap" id="28:0"/>
+        <DataEnumValue key="Wrap" id="29:0"/>
+        <DataEnumValue key="Wrap Reverse" id="30:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="layoutDirection" id="31:0">
+        <DataEnumValue key="Inherit" id="32:0"/>
+        <DataEnumValue key="Left to Right" id="33:0"/>
+        <DataEnumValue key="Right to Left" id="34:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="layoutAlignment" id="35:0">
+        <DataEnumValue key="Top Left" id="36:0"/>
+        <DataEnumValue key="Top Center" id="37:0"/>
+        <DataEnumValue key="Top Right" id="38:0"/>
+        <DataEnumValue key="Center Left" id="39:0"/>
+        <DataEnumValue key="Center" id="40:0"/>
+        <DataEnumValue key="Center Right" id="41:0"/>
+        <DataEnumValue key="Bottom Left" id="42:0"/>
+        <DataEnumValue key="Bottom Center" id="43:0"/>
+        <DataEnumValue key="Bottom Right" id="44:0"/>
+        <DataEnumValue key="Space Between Start" id="45:0"/>
+        <DataEnumValue key="Space Between Center" id="46:0"/>
+        <DataEnumValue key="Space Between End" id="47:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="layoutDisplay" id="48:0">
+        <DataEnumValue key="Show" id="49:0"/>
+        <DataEnumValue key="Hide" id="50:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="layoutPosition" id="51:0">
+        <DataEnumValue key="Relative" id="52:0"/>
+        <DataEnumValue key="Absolute" id="53:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="layoutScaleType" id="54:0">
+        <DataEnumValue key="Fixed" id="55:0"/>
+        <DataEnumValue key="Fill" id="56:0"/>
+        <DataEnumValue key="Hug" id="57:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="layoutPositionUnits" id="58:0">
+        <DataEnumValue key="Unset" id="59:0"/>
+        <DataEnumValue key="Pixels" id="60:0"/>
+        <DataEnumValue key="Percentage" id="61:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="scrollDirection" id="62:0">
+        <DataEnumValue key="Horizontal" id="63:0"/>
+        <DataEnumValue key="Vertical" id="64:0"/>
+        <DataEnumValue key="All" id="65:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="textTrimTop" id="67:0">
+        <DataEnumValue key="None" id="68:0"/>
+        <DataEnumValue key="Cap" id="69:0"/>
+        <DataEnumValue key="Ex" id="70:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="textTrimBottom" id="71:0">
+        <DataEnumValue key="None" id="72:0"/>
+        <DataEnumValue key="Alphabetic" id="73:0"/>
+        <DataEnumValue key="Text" id="74:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="semanticCheckState" id="75:0">
+        <DataEnumValue key="Unchecked" id="76:0"/>
+        <DataEnumValue key="Checked" id="77:0"/>
+        <DataEnumValue key="Mixed" id="78:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="17" id="79:0">
+        <DataEnumValue key="Break Word" id="80:0"/>
+        <DataEnumValue key="Normal" id="81:0"/>
+        <DataEnumValue key="Break All" id="82:0"/>
+    </DataEnumSystem>
+    <DataEnumSystem enumType="18" id="83:0">
+        <DataEnumValue key="Inside" id="84:0"/>
+        <DataEnumValue key="Center" id="85:0"/>
+        <DataEnumValue key="Outside" id="86:0"/>
+    </DataEnumSystem>
+    <ElasticScrollPhysics constraintId="1:81889" name="Component" id="1:81981"/>
+    <ElasticScrollPhysics constraintId="1:75921" name="Component" id="1:86056"/>
+    <ElasticScrollPhysics constraintId="1:82785" name="Component" id="1:86057"/>
 </Rive>

@@ -7,9 +7,6 @@
 // the sun shadow map, shadowed volumetric haze, HDR bloom/tonemap, the boot
 // sequence (logo -> city rise -> dive into the seat -> power-up), autopilot /
 // manual driving, AR markers and ray-cast input into every surface.
-//
-// GENERATED from tools/world_parts/*.as.part by tools/build_world.py — edit
-// the parts, not world.as.
 
 import { Layout, Context, DecodedImage, ImageDecodeListener } from "rive/host";
 import { Renderer } from "rive/renderer";
@@ -503,7 +500,8 @@ class Hit {
     p: Vector = V(0, 0, 0);
 }
 
-// HUD declutter: layout sizes mirrored from tools/gen_ui.py (TRK_W/H, MK_W/H, RO_*)
+// HUD declutter: sizes of the tracker blocks (TRK_*) and markers (MK_*) on the HUD artboard in scene.rml;
+// update these if they change there
 const TRK_W: f64 = 156;
 const TRK_H: f64 = 96;
 const MK_W: f64 = 190;
@@ -1820,7 +1818,7 @@ export class World extends Layout {
         return d;
     }
 
-    private target(fmt: TextureFormat, blend: GPUBlendState?): GPUColorTargetDesc {
+    private colorTarget(fmt: TextureFormat, blend: GPUBlendState?): GPUColorTargetDesc {
         let t = new GPUColorTargetDesc();
         t.format = fmt;
         t.blend = blend;
@@ -1864,26 +1862,26 @@ export class World extends Layout {
         let HDR = TextureFormat.rgba16float;
         let dW = this.depthState(true);
         let dR = this.depthState(false);
-        this.litMS = this.pipe(lit, "vs_main", "fs_main", L, [this.target(HDR, null)], dW, CullMode.none, 4, true);
-        this.litMSCull = this.pipe(lit, "vs_main", "fs_main", L, [this.target(HDR, null)], dW, CullMode.back, 4, true);
-        this.litR = this.pipe(lit, "vs_main", "fs_main", L, [this.target(HDR, null)], dW, CullMode.none, 1, true);
+        this.litMS = this.pipe(lit, "vs_main", "fs_main", L, [this.colorTarget(HDR, null)], dW, CullMode.none, 4, true);
+        this.litMSCull = this.pipe(lit, "vs_main", "fs_main", L, [this.colorTarget(HDR, null)], dW, CullMode.back, 4, true);
+        this.litR = this.pipe(lit, "vs_main", "fs_main", L, [this.colorTarget(HDR, null)], dW, CullMode.none, 1, true);
         let keep = new GPUBlendState();
         keep.srcColor = BlendFactor.zero;
         keep.dstColor = BlendFactor.one;
         keep.srcAlpha = BlendFactor.zero;
         keep.dstAlpha = BlendFactor.one;
-        this.depthMS = this.pipe(lit, "vs_main", "fs_depth", L, [this.target(HDR, keep)], dW, CullMode.none, 4, true);
+        this.depthMS = this.pipe(lit, "vs_main", "fs_depth", L, [this.colorTarget(HDR, keep)], dW, CullMode.none, 4, true);
         let inst = new GPUVertexBufferLayout();
         inst.stride = 32;
         inst.stepMode = VertexStepMode.instance;
         inst.attributes = [new GPUVertexAttribute(VertexFormat.float4, 3, 0), new GPUVertexAttribute(VertexFormat.float4, 4, 16)];
-        this.swarmPipe = this.pipe(lit, "vs_swarm", "fs_swarm", [this.layout32(), inst], [this.target(HDR, null)], dW, CullMode.back, 4, true);
+        this.swarmPipe = this.pipe(lit, "vs_swarm", "fs_swarm", [this.layout32(), inst], [this.colorTarget(HDR, null)], dW, CullMode.back, 4, true);
         this.shadowPipe = this.pipe(lit, "vs_main", "", L, [], this.depthState(true), CullMode.none, 1, true);
         let ginst = new GPUVertexBufferLayout();
         ginst.stride = 32;
         ginst.stepMode = VertexStepMode.instance;
         ginst.attributes = [new GPUVertexAttribute(VertexFormat.float4, 3, 0), new GPUVertexAttribute(VertexFormat.float4, 4, 16)];
-        this.greebleMS = this.pipe(lit, "vs_greeble", "fs_greeble", [this.layout32(), ginst], [this.target(HDR, null)], dW, CullMode.back, 4, true);
+        this.greebleMS = this.pipe(lit, "vs_greeble", "fs_greeble", [this.layout32(), ginst], [this.colorTarget(HDR, null)], dW, CullMode.back, 4, true);
         let ginst2 = new GPUVertexBufferLayout();
         ginst2.stride = 32;
         ginst2.stepMode = VertexStepMode.instance;
@@ -1894,14 +1892,14 @@ export class World extends Layout {
         always.compare = CompareFunction.always;
         always.write = true;
         this.clearPipe = this.pipe(lit, "vs_clear", "", [], [], always, CullMode.none, 1, true);
-        this.skyMS = this.pipe(lit, "vs_sky", "fs_sky", [], [this.target(HDR, null)], dR, CullMode.none, 4, true);
-        this.skyR = this.pipe(lit, "vs_sky", "fs_sky", [], [this.target(HDR, null)], dR, CullMode.none, 1, true);
+        this.skyMS = this.pipe(lit, "vs_sky", "fs_sky", [], [this.colorTarget(HDR, null)], dR, CullMode.none, 4, true);
+        this.skyR = this.pipe(lit, "vs_sky", "fs_sky", [], [this.colorTarget(HDR, null)], dR, CullMode.none, 1, true);
         let add = new GPUBlendState();
         add.srcColor = BlendFactor.one;
         add.dstColor = BlendFactor.one;
         add.srcAlpha = BlendFactor.zero;
         add.dstAlpha = BlendFactor.one;
-        this.rainMS = this.pipe(lit, "vs_rain", "fs_rain", [], [this.target(HDR, add)], dR, CullMode.none, 4, true);
+        this.rainMS = this.pipe(lit, "vs_rain", "fs_rain", [], [this.colorTarget(HDR, add)], dR, CullMode.none, 4, true);
         // steam: premultiplied over, alpha (encoded distance) untouched
         let pre = new GPUBlendState();
         pre.srcColor = BlendFactor.one;
@@ -1912,27 +1910,27 @@ export class World extends Layout {
         sinst.stride = 32;
         sinst.stepMode = VertexStepMode.instance;
         sinst.attributes = [new GPUVertexAttribute(VertexFormat.float4, 3, 0), new GPUVertexAttribute(VertexFormat.float4, 4, 16)];
-        this.steamMS = this.pipe(lit, "vs_steam", "fs_steam", [sinst], [this.target(HDR, pre)], dR, CullMode.none, 4, true);
-        this.holoMS = this.pipe(lit, "vs_holo", "fs_holo", [sinst], [this.target(HDR, add)], dR, CullMode.none, 4, true);
+        this.steamMS = this.pipe(lit, "vs_steam", "fs_steam", [sinst], [this.colorTarget(HDR, pre)], dR, CullMode.none, 4, true);
+        this.holoMS = this.pipe(lit, "vs_holo", "fs_holo", [sinst], [this.colorTarget(HDR, add)], dR, CullMode.none, 4, true);
         let add2 = new GPUBlendState();
         add2.srcColor = BlendFactor.one;
         add2.dstColor = BlendFactor.one;
         add2.srcAlpha = BlendFactor.zero;
         add2.dstAlpha = BlendFactor.one;
-        this.coneMS = this.pipe(lit, "vs_main", "fs_cone", L, [this.target(HDR, add2)], dR, CullMode.none, 4, true);
+        this.coneMS = this.pipe(lit, "vs_main", "fs_cone", L, [this.colorTarget(HDR, add2)], dR, CullMode.none, 4, true);
         let over = new GPUBlendState();
         over.srcColor = BlendFactor.one;
         over.dstColor = BlendFactor.oneMinusSrcAlpha;
         over.srcAlpha = BlendFactor.zero;
         over.dstAlpha = BlendFactor.one;
-        this.glassMS = this.pipe(lit, "vs_main", "fs_glass", L, [this.target(HDR, over)], dR, CullMode.none, 4, true);
+        this.glassMS = this.pipe(lit, "vs_main", "fs_glass", L, [this.colorTarget(HDR, over)], dR, CullMode.none, 4, true);
         let hudB = new GPUBlendState();
         hudB.srcColor = BlendFactor.one;
         hudB.dstColor = BlendFactor.one;
         hudB.srcAlpha = BlendFactor.one;
         hudB.dstAlpha = BlendFactor.one;
         hudB.alphaOp = BlendOp.min;
-        this.hudMS = this.pipe(lit, "vs_main", "fs_glass", L, [this.target(HDR, hudB)], dR, CullMode.none, 4, true);
+        this.hudMS = this.pipe(lit, "vs_main", "fs_glass", L, [this.colorTarget(HDR, hudB)], dR, CullMode.none, 4, true);
         // title holo backing: multiply (smoked glass) + min alpha (TAA cockpit tag)
         let mulB = new GPUBlendState();
         mulB.srcColor = BlendFactor.zero;
@@ -1940,11 +1938,11 @@ export class World extends Layout {
         mulB.srcAlpha = BlendFactor.one;
         mulB.dstAlpha = BlendFactor.one;
         mulB.alphaOp = BlendOp.min;
-        this.holoBackMS = this.pipe(lit, "vs_main", "fs_glass", L, [this.target(HDR, mulB)], dR, CullMode.none, 4, true);
-        this.brightPipe = this.pipe(brS, "vs_full", "fs_bright", [], [this.target(HDR, null)], null, CullMode.none, 1, false);
-        this.blurPipe = this.pipe(blS, "vs_full", "fs_blur", [], [this.target(HDR, null)], null, CullMode.none, 1, false);
+        this.holoBackMS = this.pipe(lit, "vs_main", "fs_glass", L, [this.colorTarget(HDR, mulB)], dR, CullMode.none, 4, true);
+        this.brightPipe = this.pipe(brS, "vs_full", "fs_bright", [], [this.colorTarget(HDR, null)], null, CullMode.none, 1, false);
+        this.blurPipe = this.pipe(blS, "vs_full", "fs_blur", [], [this.colorTarget(HDR, null)], null, CullMode.none, 1, false);
         let gpu = this.gpu!;
-        this.finalPipe = this.pipe(fiS, "vs_full", "fs_final", [], [this.target(<TextureFormat>gpu.format, null)], null, CullMode.none, 1, false);
+        this.finalPipe = this.pipe(fiS, "vs_full", "fs_final", [], [this.colorTarget(<TextureFormat>gpu.format, null)], null, CullMode.none, 1, false);
         this.downUbos = [];
         for (let i = 0; i < 3; i++) {
             this.downUbos.push(new GPUBuffer(BufferUsage.uniform, 16));
@@ -1956,10 +1954,10 @@ export class World extends Layout {
         this.finUbo = new GPUBuffer(BufferUsage.uniform, 96);
         let shS = ctx.shader("shafts");
         if (shS != null) {
-            this.shaftPipe = this.pipe(shS!, "vs_full", "fs_shafts", [], [this.target(HDR, null)], null, CullMode.none, 1, false);
+            this.shaftPipe = this.pipe(shS!, "vs_full", "fs_shafts", [], [this.colorTarget(HDR, null)], null, CullMode.none, 1, false);
             this.shaftUbo = new GPUBuffer(BufferUsage.uniform, 16);
         }
-        this.taaPipe = this.pipe(taS!, "vs_full", "fs_taa", [], [this.target(HDR, null)], null, CullMode.none, 1, false);
+        this.taaPipe = this.pipe(taS!, "vs_full", "fs_taa", [], [this.colorTarget(HDR, null)], null, CullMode.none, 1, false);
         this.taaUbo = new GPUBuffer(BufferUsage.uniform, 160);
         return true;
     }

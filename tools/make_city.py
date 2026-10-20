@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Procedural city -> assets/city.bin + cityinfo.as
+"""Procedural city -> data/city.bin (raw mesh pack) + cityinfo.as
+
+The project ships the pack compressed: tools/zpack.py data/city.bin city.bin
 
 World: metres, x = east, y = up, z = south. A street grid (pitch P) with
 canyon streets, stepped towers (rect / chamfered / round shafts, podiums,
@@ -1512,7 +1514,7 @@ _pxm = TT_W / (VIS_R * VIS_SPAN)
 visor_band(M("visor_top"), TT_TOP[0] / TT_H, TT_TOP[1] / TT_H, (TT_TOP[1] - TT_TOP[0]) / _pxm)
 visor_band(M("visor_bot"), TT_BOT[0] / TT_H, TT_BOT[1] / TT_H, (TT_BOT[1] - TT_BOT[0]) / _pxm)
 print("visor band heights", round((TT_TOP[1] - TT_TOP[0]) / _pxm, 3), round((TT_BOT[1] - TT_BOT[0]) / _pxm, 3))
-write(os.path.join(ROOT, "assets", "city.bin"), list(meshes.values()),
+write(os.path.join(ROOT, "data", "city.bin"), list(meshes.values()),
       chunk=lambda n: None if n in ("swarmcar", "gbox", "greeble_inst", "coll_inst", "swarm_inst", "steam_inst", "holo_inst", "visor_top",
                                     "visor_bot") else (600 if n == "far" else 160))
 

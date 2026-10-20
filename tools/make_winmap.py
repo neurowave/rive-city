@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Window maps for the facade layers -> assets/win.bin (+ build/win_<layer>.png overlays).
+"""Window maps for the facade layers -> win.bin (+ build/win_<layer>.png overlays).
 
 The facade photos have no window data, so the shader used to guess "lit windows" from a coarse
 grid masked by dark texels -- which lit stains, mullions and half windows, and faded out with the
@@ -194,7 +194,7 @@ def main():
         idx += struct.pack("<II", off, len(p_))
         off += len(p_)
     data = head + idx + b"".join(pngs)
-    open(os.path.join(ROOT, "assets", "win.bin"), "wb").write(data)
+    open(os.path.join(ROOT, "win.bin"), "wb").write(data)
     print("win.bin", len(data))
 
 
