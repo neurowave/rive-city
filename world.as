@@ -2242,8 +2242,8 @@ export class World extends Layout {
         this.sizeX = width;
         this.sizeY = height;
         this.hostScale = scale;
+        // advance() applies it: the threaded web runtime drops GPU canvas sizes set inside resize()
         this.needsResize = true;
-        this.trySetup();
     }
 
     // ------------------------------------------------------------ driving
